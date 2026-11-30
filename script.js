@@ -25,7 +25,7 @@ const countObserver = new IntersectionObserver(entries => {
     1
   );
 
-  counter.textContent = Math.floor(progress * target) + "+";
+  counter.textContent = Math.floor(progress * target);
 
   if (progress < 1) {
     requestAnimationFrame(updateCounter);
