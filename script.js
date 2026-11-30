@@ -50,9 +50,9 @@ const countObserver=new IntersectionObserver(
               1
             );
 
-            counter.textContent=
-              Math.floor(progress*target) +
-              (target===100 ? "+" : "");
+           counter.textContent =
+  Math.floor(progress * target) +
+  (target === 100 ? "+" : "");
 
             if(progress<1){
               requestAnimationFrame(updateCounter);
