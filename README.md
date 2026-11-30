@@ -28,5 +28,4 @@ GitHub and LinkedIn links were not included as clickable URLs because no profile
 🔗 [View Project on GitHub](https://github.com/himanshisharma1106/Mobile-Sales-Analysis-Dashboard-project-)
 
 ### 🏥 **Hospital Emergency Room Dashboard**
-🔗 [View Project on GitHub](YOUR-HOSPITAL-REPOSITORY-LINK)
-- 
+🔗 [View Project on GitHub](https://github.com/himanshisharma1106/Hospital-Emergency-Room-Dashboard)
