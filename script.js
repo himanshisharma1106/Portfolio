@@ -7,9 +7,43 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classLis
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-const counters=document.querySelectorAll("[data-count]");let counted=false;
-const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&!counted){counted=true;counters.forEach(el=>{const target=+el.dataset.count;let start=0;const duration=900;const step=ts=>{if(!el._start)el._start=ts;const p=Math.min((ts-el._start)/duration,1);el.textContent=Math.floor(p*target)+(target===100&&p===1?"+":"");if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}}),{threshold:.5});
-const stats=document.querySelector(".mini-stats");if(stats)countObserver.observe(stats);
+const counters = document.querySelectorAll(".mini-stats [data-count]");
+
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+
+      entry.target.querySelectorAll("[data-count]").forEach(counter => {
+        const target = Number(counter.dataset.count);
+        const duration = 900;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const progress = Math.min(
+            (currentTime - startTime) / duration,
+            1
+          );
+
+          counter.textContent = Math.floor(progress * target);
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      });
+
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+const stats = document.querySelector(".mini-stats");
+
+if (stats) {
+  countObserver.observe(stats);
+}
 
 const modal=document.getElementById("certModal"),modalTitle=document.getElementById("modalTitle"),modalOrg=document.getElementById("modalOrg"),modalDetail=document.getElementById("modalDetail"),modalImage=document.getElementById("modalImage");
 document.querySelectorAll(".cert-card").forEach(card=>card.addEventListener("click",()=>{modalTitle.textContent=card.dataset.title;modalOrg.textContent=card.dataset.org;modalDetail.textContent=card.dataset.detail;modalImage.src=card.dataset.img;modalImage.alt=card.dataset.title+" certificate";modal.classList.add("active");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden"}));
