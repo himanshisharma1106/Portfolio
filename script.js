@@ -7,7 +7,7 @@ nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classLis
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-const counters = document.querySelectorAll(".mini-stats [data-count]");
+counter.textContent = Math.floor(progress * target) + (target === 100 ? "+" : "");
 
 const countObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
