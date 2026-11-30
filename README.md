@@ -16,5 +16,17 @@ GitHub and LinkedIn links were not included as clickable URLs because no profile
 
 
 ## GitHub Projects
-- Mobile Sales Analysis Dashboard: https://github.com/himanshisharma1106/Mobile-Sales-Analysis-Dashboard-project-
+- ### 📂 **My Projects**
+
+### 📊 **Blinkit Grocery Sales Analysis Dashboard**
+🔗 [View Project on GitHub](https://github.com/himanshisharma1106/Blinkit-Sales-Analysis-Dashboard)
+
+### 🌦️ **Weather Data Analysis Dashboard**
+🔗 [View Project on GitHub](https://github.com/himanshisharma1106/Weather-Data-Analysis-Dashboard)
+
+### 📱 **Mobile Sales Analysis Dashboard**
+🔗 [View Project on GitHub](https://github.com/himanshisharma1106/Mobile-Sales-Analysis-Dashboard-project-)
+
+### 🏥 **Hospital Emergency Room Dashboard**
+🔗 [View Project on GitHub](YOUR-HOSPITAL-REPOSITORY-LINK)
 - 
