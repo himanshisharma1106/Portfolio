@@ -1,53 +1,61 @@
-const themeBtn = document.getElementById("themeBtn"),
-      menuBtn = document.getElementById("menuBtn"),
-      nav = document.getElementById("navMenu");
+const themeBtn = document.getElementById("themeBtn");
+const menuBtn = document.getElementById("menuBtn");
+const nav = document.getElementById("navMenu");
 
 
 // ==================== THEME ====================
 
-themeBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark");
+if (themeBtn) {
+  themeBtn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
 
-  themeBtn.textContent =
-    document.body.classList.contains("dark") ? "☀" : "☾";
+    themeBtn.textContent =
+      document.body.classList.contains("dark") ? "☀" : "☾";
 
-  localStorage.setItem(
-    "hs-theme",
-    document.body.classList.contains("dark") ? "dark" : "light"
-  );
-});
+    localStorage.setItem(
+      "hs-theme",
+      document.body.classList.contains("dark")
+        ? "dark"
+        : "light"
+    );
+  });
 
-if (localStorage.getItem("hs-theme") === "dark") {
-  document.body.classList.add("dark");
-  themeBtn.textContent = "☀";
+  if (localStorage.getItem("hs-theme") === "dark") {
+    document.body.classList.add("dark");
+    themeBtn.textContent = "☀";
+  }
 }
 
 
 // ==================== MOBILE MENU ====================
 
-menuBtn.addEventListener("click", () => {
-  nav.classList.toggle("open");
-});
-
-nav.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => {
-    nav.classList.remove("open");
+if (menuBtn && nav) {
+  menuBtn.addEventListener("click", () => {
+    nav.classList.toggle("open");
   });
-});
+
+  nav.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+      nav.classList.remove("open");
+    });
+  });
+}
 
 
 // ==================== REVEAL ANIMATION ====================
 
 const observer = new IntersectionObserver(
   entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add("visible");
-        observer.unobserve(e.target);
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
       }
     });
   },
-  { threshold: 0.12 }
+  {
+    threshold: 0.12
+  }
 );
 
 document.querySelectorAll(".reveal").forEach(el => {
@@ -55,7 +63,7 @@ document.querySelectorAll(".reveal").forEach(el => {
 });
 
 
-// ==================== COUNTERS ====================
+// ==================== MINI STATS ====================
 
 const stats = document.querySelector(".mini-stats");
 
@@ -65,114 +73,136 @@ if (stats) {
 
   counters.forEach(counter => {
 
-    const target = Number(counter.dataset.count);
-    const duration = 900;
-    const startTime = performance.now();
+    const target = Number(counter.getAttribute("data-count"));
 
-    function updateCounter(currentTime) {
+    let current = 0;
 
-      const progress = Math.min(
-        (currentTime - startTime) / duration,
-        1
-      );
+    const increment = target / 30;
 
-      const value = Math.floor(progress * target);
+    const updateCounter = () => {
 
-      counter.textContent =
-        target === 100 ? value + "+" : value;
+      current += increment;
 
-      if (progress < 1) {
+      if (current < target) {
+
+        counter.textContent =
+          target === 100
+            ? Math.floor(current) + "+"
+            : Math.floor(current);
+
         requestAnimationFrame(updateCounter);
-      }
-    }
 
-    requestAnimationFrame(updateCounter);
+      } else {
+
+        counter.textContent =
+          target === 100
+            ? "100+"
+            : target;
+      }
+    };
+
+    updateCounter();
   });
 }
 
 
 // ==================== CERTIFICATE MODAL ====================
 
-const modal = document.getElementById("certModal"),
-      modalTitle = document.getElementById("modalTitle"),
-      modalOrg = document.getElementById("modalOrg"),
-      modalDetail = document.getElementById("modalDetail"),
-      modalImage = document.getElementById("modalImage");
+const modal = document.getElementById("certModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalOrg = document.getElementById("modalOrg");
+const modalDetail = document.getElementById("modalDetail");
+const modalImage = document.getElementById("modalImage");
 
-document.querySelectorAll(".cert-card").forEach(card => {
+if (modal) {
 
-  card.addEventListener("click", () => {
+  document.querySelectorAll(".cert-card").forEach(card => {
 
-    modalTitle.textContent = card.dataset.title;
-    modalOrg.textContent = card.dataset.org;
-    modalDetail.textContent = card.dataset.detail;
+    card.addEventListener("click", () => {
 
-    modalImage.src = card.dataset.img;
-    modalImage.alt = card.dataset.title + " certificate";
+      if (modalTitle) {
+        modalTitle.textContent = card.dataset.title || "";
+      }
 
-    modal.classList.add("active");
-    modal.setAttribute("aria-hidden", "false");
+      if (modalOrg) {
+        modalOrg.textContent = card.dataset.org || "";
+      }
 
-    document.body.style.overflow = "hidden";
+      if (modalDetail) {
+        modalDetail.textContent = card.dataset.detail || "";
+      }
+
+      if (modalImage) {
+        modalImage.src = card.dataset.img || "";
+        modalImage.alt =
+          (card.dataset.title || "") + " certificate";
+      }
+
+      modal.classList.add("active");
+      modal.setAttribute("aria-hidden", "false");
+
+      document.body.style.overflow = "hidden";
+    });
   });
 
-});
 
+  // CLOSE MODAL
 
-// ==================== CLOSE MODAL ====================
+  document.querySelectorAll("[data-close]").forEach(el => {
 
-document.querySelectorAll("[data-close]").forEach(el => {
+    el.addEventListener("click", () => {
 
-  el.addEventListener("click", () => {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
 
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
+      document.body.style.overflow = "";
+    });
   });
 
-});
 
+  // ESCAPE KEY
 
-// ==================== ESCAPE KEY ====================
+  document.addEventListener("keydown", e => {
 
-document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
 
-  if (e.key === "Escape") {
+      modal.classList.remove("active");
+      modal.setAttribute("aria-hidden", "true");
 
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-  }
-
-});
+      document.body.style.overflow = "";
+    }
+  });
+}
 
 
 // ==================== COPY EMAIL ====================
 
-const copyBtn = document.getElementById("copyEmail"),
-      toast = document.getElementById("toast");
+const copyBtn = document.getElementById("copyEmail");
+const toast = document.getElementById("toast");
 
-copyBtn.addEventListener("click", async () => {
+if (copyBtn && toast) {
 
-  try {
+  copyBtn.addEventListener("click", async () => {
 
-    await navigator.clipboard.writeText(
-      copyBtn.dataset.email
-    );
+    try {
 
-    toast.textContent = "Email copied to clipboard.";
+      await navigator.clipboard.writeText(
+        copyBtn.dataset.email
+      );
 
-  } catch {
+      toast.textContent =
+        "Email copied to clipboard.";
 
-    toast.textContent = copyBtn.dataset.email;
-  }
+    } catch {
 
-  toast.classList.add("show");
+      toast.textContent =
+        copyBtn.dataset.email;
+    }
 
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2200);
+    toast.classList.add("show");
 
-});
+    setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2200);
+  });
+}
