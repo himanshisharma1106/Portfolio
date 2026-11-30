@@ -19,18 +19,18 @@ const countObserver = new IntersectionObserver(entries => {
         const startTime = performance.now();
 
         function updateCounter(currentTime) {
-          const progress = Math.min(
-            (currentTime - startTime) / duration,
-            1
-          );
+         
+  const progress = Math.min(
+    (currentTime - startTime) / duration,
+    1
+  );
 
-          counter.textContent = Math.floor(progress * target);
+  counter.textContent = Math.floor(progress * target) + "+";
 
-          if (progress < 1) {
-            requestAnimationFrame(updateCounter);
-          }
-        }
-
+  if (progress < 1) {
+    requestAnimationFrame(updateCounter);
+  }
+}
         requestAnimationFrame(updateCounter);
       });
 
