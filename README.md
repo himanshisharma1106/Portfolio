@@ -17,4 +17,4 @@ GitHub and LinkedIn links were not included as clickable URLs because no profile
 
 ## GitHub Projects
 - Mobile Sales Analysis Dashboard: https://github.com/himanshisharma1106/Mobile-Sales-Analysis-Dashboard-project-
-- Blinkit Sales Analysis Dashboard: https://github.com/himanshisharma1106/Blinikit-Slaes-Analysis-Dashboard-project
+- 
